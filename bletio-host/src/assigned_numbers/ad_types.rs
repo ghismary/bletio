@@ -1,6 +1,6 @@
 //! Assigned numbers for Bluetooth Common Data Types.
 //!
-//! FILE GENERATED FROM REVISION 23db18ee3859c3fa16c0817e2547619c778522bf OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
+//! FILE GENERATED FROM REVISION 785389415fdf85b76d7f239cf9e9a41ab6e3ea24 OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
 
 use num_enum::{IntoPrimitive, TryFromPrimitive};
 
@@ -108,6 +108,8 @@ pub(crate) enum AdType {
     EncryptedAdvertisingData = 0x31,
     /// Periodic Advertising Response Timing Information AdType - See Core Specification Supplement, Part A, Section 1.24
     PeriodicAdvertisingResponseTimingInformation = 0x32,
+    /// IP Link AdType - See IP Link Protocol v1.0 or later
+    IpLink = 0x33,
     /// Electronic Shelf Label AdType - See ESL Profile
     ElectronicShelfLabel = 0x34,
     /// 3D Information Data AdType - See 3D Synchronization Profile
