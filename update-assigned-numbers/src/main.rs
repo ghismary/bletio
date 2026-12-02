@@ -304,6 +304,8 @@ impl CompanyIdentifier {
         let mut name = self.name.clone();
         name = name
             .replace("\"", "")
+            .replace("“", "")
+            .replace("”", "")
             .replace(".", " ")
             .replace(",", " ")
             .replace("/", " ")
@@ -390,8 +392,6 @@ fn generate_company_identifiers(
 //! FILE GENERATED FROM REVISION {} OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
 
 use num_enum::{{IntoPrimitive, TryFromPrimitive}};
-
-use crate::advertising::AdvertisingError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, IntoPrimitive, TryFromPrimitive)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
