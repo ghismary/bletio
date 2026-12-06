@@ -1,5 +1,5 @@
 use bletio_utils::EncodeToBuffer;
-use heapless::String;
+use heapless::{CapacityError, String};
 
 use crate::{advertising::AdvertisingError, assigned_numbers::AdType};
 
@@ -34,7 +34,7 @@ impl LocalNameAdStruct {
         fn inner(
             local_name: &str,
             complete: LocalNameComplete,
-        ) -> Result<String<LOCAL_NAME_MAX_LENGTH>, ()> {
+        ) -> Result<String<LOCAL_NAME_MAX_LENGTH>, CapacityError> {
             match complete {
                 LocalNameComplete::Complete => local_name.try_into(),
                 LocalNameComplete::Shortened(len) => {
