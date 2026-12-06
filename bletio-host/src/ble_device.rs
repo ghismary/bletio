@@ -131,7 +131,7 @@ where
         &self,
         mut host: BleHostStates<'a, H>,
         event: &DisconnectionCompleteEvent,
-    ) -> Result<BleHostStates<H>, Error>
+    ) -> Result<BleHostStates<'_, H>, Error>
     where
         H: HciDriver,
     {
@@ -148,7 +148,7 @@ where
         &self,
         mut host: BleHostStates<'a, H>,
         event: &LeConnectionCompleteEvent,
-    ) -> Result<BleHostStates<H>, Error>
+    ) -> Result<BleHostStates<'_, H>, Error>
     where
         H: HciDriver,
     {
@@ -169,7 +169,7 @@ where
         &self,
         host: BleHostStates<'a, H>,
         event: &LeConnectionUpdateCompleteEvent,
-    ) -> Result<BleHostStates<H>, Error>
+    ) -> Result<BleHostStates<'_, H>, Error>
     where
         H: HciDriver,
     {

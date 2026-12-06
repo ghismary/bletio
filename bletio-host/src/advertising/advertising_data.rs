@@ -62,7 +62,7 @@ where
         self.iter().any(func)
     }
 
-    pub fn iter(&self) -> AdvertisingDataIterator {
+    pub fn iter(&self) -> AdvertisingDataIterator<'_> {
         AdvertisingDataIterator {
             data: self.data.data(),
             next_index: 0,
@@ -513,9 +513,9 @@ impl FullAdvertisingData {
                 && scanresp_data
                     .has_ad_struct(|ad_struct| matches!(ad_struct, AdStruct::Appearance(_)))
             {
-                return Err(
+                return Err(Error::Advertising(
                     AdvertisingError::AppearanceNotAllowedInBothAdvertisingDataAndScanResponseData,
-                )?;
+                ));
             }
         }
         Ok(Self {
@@ -1370,11 +1370,13 @@ mod test {
         let tx_power_level = TxPowerLevel::try_new(-8)?;
         let supported_le_features =
             SupportedLeFeatures::LE_2M_PHY | SupportedLeFeatures::LE_CODED_PHY;
-        let mut device_information = DeviceInformation::default();
-        device_information.appearance = appearance;
-        device_information.local_name = "bletio";
-        device_information.tx_power_level = tx_power_level;
-        device_information.supported_le_features = supported_le_features;
+        let device_information = DeviceInformation {
+            appearance,
+            local_name: "bletio",
+            tx_power_level,
+            supported_le_features,
+            ..Default::default()
+        };
         let filled_full_adv_data = full_adv_data.fill_automatic_data(&device_information)?;
         assert_eq!(filled_full_adv_data.iter().count(), 6);
         assert_eq!(filled_full_adv_data.advertising_data().iter().count(), 4);
@@ -1451,9 +1453,11 @@ mod test {
         assert_eq!(it.next(), None);
 
         let appearance = AppearanceValue::Thermostat;
-        let mut device_information = DeviceInformation::default();
-        device_information.appearance = appearance;
-        device_information.local_name = "bletio";
+        let device_information = DeviceInformation {
+            appearance,
+            local_name: "bletio",
+            ..Default::default()
+        };
         let filled_full_adv_data = full_adv_data.fill_automatic_data(&device_information)?;
         assert_eq!(filled_full_adv_data.iter().count(), 2);
         assert_eq!(filled_full_adv_data.advertising_data().iter().count(), 2);
@@ -1529,11 +1533,13 @@ mod test {
         let tx_power_level = TxPowerLevel::try_new(-8)?;
         let supported_le_features =
             SupportedLeFeatures::LE_2M_PHY | SupportedLeFeatures::LE_CODED_PHY;
-        let mut device_information = DeviceInformation::default();
-        device_information.appearance = appearance;
-        device_information.local_name = "bletio";
-        device_information.tx_power_level = tx_power_level;
-        device_information.supported_le_features = supported_le_features;
+        let device_information = DeviceInformation {
+            appearance,
+            local_name: "bletio",
+            tx_power_level,
+            supported_le_features,
+            ..Default::default()
+        };
         let filled_full_adv_data = full_adv_data.fill_automatic_data(&device_information)?;
         assert_eq!(filled_full_adv_data.iter().count(), 5);
         assert_eq!(filled_full_adv_data.advertising_data().iter().count(), 1);

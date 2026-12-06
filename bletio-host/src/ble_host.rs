@@ -229,6 +229,7 @@ where
         }
     }
 
+    #[allow(clippy::result_large_err)]
     pub async fn start_advertising(
         mut self,
         adv_params: &AdvertisingParameters,
@@ -274,6 +275,7 @@ where
         }
     }
 
+    #[allow(clippy::result_large_err)]
     pub async fn start_scanning(
         mut self,
         scan_params: &ScanParameters,

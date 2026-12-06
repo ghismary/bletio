@@ -325,7 +325,7 @@ pub(crate) mod parser {
                 (
                     verify(le_u16, |value| *value == EMPTY_SCHEME_NAME_VALUE),
                     map_res(take_till1(|b| b == b':'), core::str::from_utf8),
-                    tag([b':'].as_slice()),
+                    tag(&b":"[..]),
                 ),
                 |(_, scheme, _)| CustomUriScheme::try_new(scheme),
             ),
