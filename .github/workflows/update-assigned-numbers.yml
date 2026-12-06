@@ -9,14 +9,14 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: Swatinem/rust-cache@v2
       - name: Update assigned numbers
         run: |
           cd update-assigned-numbers
           cargo run --release -- ../bletio-host/src/assigned_numbers/
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "chores: Update assigned numbers."
           title: Automated updates to assigned numbers
