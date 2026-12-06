@@ -158,7 +158,7 @@ impl LeAdvertisingReportList {
         }
     }
 
-    pub fn iter(&self) -> LeAdvertisingReportListIterator {
+    pub fn iter(&self) -> LeAdvertisingReportListIterator<'_> {
         LeAdvertisingReportListIterator {
             data: self.data.data(),
             next_index: 0,
