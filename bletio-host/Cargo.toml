@@ -12,7 +12,7 @@ categories.workspace = true
 default = ["tokio"]
 embassy = ["bletio-hci/embassy"]
 tokio = ["bletio-hci/tokio"]
-defmt = ["dep:defmt", "bletio-hci/defmt", "bletio-utils/defmt"]
+defmt = ["dep:defmt", "bletio-hci/defmt", "bletio-utils/defmt", "heapless/defmt"]
 
 [dependencies]
 bitflags = { workspace = true }
