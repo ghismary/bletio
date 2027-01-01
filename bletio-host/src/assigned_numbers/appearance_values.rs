@@ -1,6 +1,6 @@
 //! Assigned numbers for appearance values.
 //!
-//! FILE GENERATED FROM REVISION 785389415fdf85b76d7f239cf9e9a41ab6e3ea24 OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
+//! FILE GENERATED FROM REVISION 5f77b4b24eb9b33e9d63f4be54d43f153cc87f30 OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
 
 use num_enum::{IntoPrimitive, TryFromPrimitive};
 
