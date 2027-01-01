@@ -1,10 +1,8 @@
 //! Assigned numbers for company identifiers.
 //!
-//! FILE GENERATED FROM REVISION 785389415fdf85b76d7f239cf9e9a41ab6e3ea24 OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
+//! FILE GENERATED FROM REVISION 5f77b4b24eb9b33e9d63f4be54d43f153cc87f30 OF THE BLUETOOTH SIG REPOSITORY, DO NOT EDIT!!!
 
 use num_enum::{IntoPrimitive, TryFromPrimitive};
-
-use crate::advertising::AdvertisingError;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, IntoPrimitive, TryFromPrimitive)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
@@ -17,6 +15,22 @@ use crate::advertising::AdvertisingError;
 /// It is to be used when creating a Manufacturer Specific Data Advertising Structure.
 /// See [ManufacturerSpecificDataAdStruct::try_new](crate::advertising::ad_struct::ManufacturerSpecificDataAdStruct::try_new).
 pub enum CompanyIdentifier {
+    /// ĀMUA INNOVATION LIMITED (0x1160)
+    ĀmuaInnovationLimited = 0x1160,
+    /// ATCOR MEDICAL PTY LTD (0x115F)
+    AtcorMedicalPtyLtd = 0x115F,
+    /// Nirva Labs, Inc. (0x115E)
+    NirvaLabsInc = 0x115E,
+    /// livetec Engineering office GmbH (0x115D)
+    LivetecEngineeringOfficeGmbH = 0x115D,
+    /// Onera B.V. (0x115C)
+    OneraBV = 0x115C,
+    /// Mijo Connected, Inc. (0x115B)
+    MijoConnectedInc = 0x115B,
+    /// Shanghai Landing Site Information Technology Co., Ltd. (0x115A)
+    ShanghaiLandingSiteInformationTechnologyCoLtd = 0x115A,
+    /// Unmatched (0x1159)
+    Unmatched = 0x1159,
     /// Rosenberger Hochfrequenztechnik GmbH & Co. KG (0x1158)
     RosenbergerHochfrequenztechnikGmbHAndCoKg = 0x1158,
     /// Springs Window Fashions, LLC (0x1157)
@@ -315,8 +329,6 @@ pub enum CompanyIdentifier {
     CardinalScaleMfg = 0x10C5,
     /// OPICA GmbH (0x10C4)
     OpicaGmbH = 0x10C4,
-    /// TECH FASS s.r.o. (0x10C3)
-    TechFassSRO = 0x10C3,
     /// SainStore Technology Co., Ltd. (0x10C2)
     SainStoreTechnologyCoLtd = 0x10C2,
     /// Shenzhen ECO-NEWLEAF CO., LTD (0x10C1)
@@ -377,8 +389,6 @@ pub enum CompanyIdentifier {
     LightnovoApS = 0x10A6,
     /// Cebreo Medical A/S (0x10A5)
     CebreoMedicalAS = 0x10A5,
-    /// RAPIDISE TECHNOLOGY PRIVATE LIMITED (0x10A4)
-    RapidiseTechnologyPrivateLimited = 0x10A4,
     /// BQT Solutions (NZ) Limited (0x10A3)
     BqtSolutionsNzLimited = 0x10A3,
     /// Audio Research Corporation (0x10A2)
@@ -889,8 +899,6 @@ pub enum CompanyIdentifier {
     MaverickEnergySolutionsInternationalInc = 0x0F44,
     /// 12mm Health Technology (Hainan) Co., Ltd. (0x0F43)
     _12MmHealthTechnologyHainanCoLtd = 0x0F43,
-    /// LINKEDCHIP TECHNOLOGY INC (0x0F42)
-    LinkedchipTechnologyInc = 0x0F42,
     /// BONX INC. (0x0F41)
     BonxInc = 0x0F41,
     /// Health Data Insight C.I.C. (0x0F40)
@@ -1003,8 +1011,6 @@ pub enum CompanyIdentifier {
     BrightwayInnovationIntelligentTechnologySuzhouCoLtd = 0x0F0B,
     /// LION GROUP, INC. (0x0F0A)
     LionGroupInc = 0x0F0A,
-    /// ANC CHINA LIMITED (0x0F09)
-    AncChinaLimited = 0x0F09,
     /// Lezyne USA Inc. (0x0F08)
     LezyneUsaInc = 0x0F08,
     /// Tech OVN Private Limited (0x0F07)
@@ -1037,8 +1043,6 @@ pub enum CompanyIdentifier {
     SensearPtyLtd = 0x0EFA,
     /// Aseptico, Inc. (0x0EF9)
     AsepticoInc = 0x0EF9,
-    /// IoT Solutions Malta Limited (0x0EF8)
-    IoTSolutionsMaltaLimited = 0x0EF8,
     /// Trackonomy Systems, Inc. (0x0EF7)
     TrackonomySystemsInc = 0x0EF7,
     /// Shenzhen Cyber Innovation Technology Co., Ltd. (0x0EF6)
@@ -1313,8 +1317,6 @@ pub enum CompanyIdentifier {
     ShenzhenBaseusTechnologyCoLtd = 0x0E66,
     /// Daikin Industries, LTD (0x0E65)
     DaikinIndustriesLtd = 0x0E65,
-    /// HuiTong intelligence Company Limited (0x0E64)
-    HuiTongIntelligenceCompanyLimited = 0x0E64,
     /// LAST LOCK INC. (0x0E63)
     LastLockInc = 0x0E63,
     /// GOKI PTY LTD (0x0E62)
@@ -1571,8 +1573,6 @@ pub enum CompanyIdentifier {
     ShenzhenModsemiCoLtd = 0x0DE3,
     /// TAMADIC Co., Ltd. (0x0DE2)
     TamadicCoLtd = 0x0DE2,
-    /// Outshiny India Private Limited (0x0DE1)
-    OutshinyIndiaPrivateLimited = 0x0DE1,
     /// KNOG PTY. LTD. (0x0DE0)
     KnogPtyLtd = 0x0DE0,
     /// Shenzhen Lunci Technology Co., Ltd (0x0DDF)
@@ -1815,8 +1815,6 @@ pub enum CompanyIdentifier {
     Southco = 0x0D64,
     /// SKF France (0x0D63)
     SkfFrance = 0x0D63,
-    /// MEBSTER s.r.o. (0x0D62)
-    MebsterSRO = 0x0D62,
     /// F.I.P. FORMATURA INIEZIONE POLIMERI - S.P.A. (0x0D61)
     FIPFormaturaIniezionePolimeriSPA = 0x0D61,
     /// Smart Products Connection, S.A. (0x0D60)
@@ -1925,8 +1923,8 @@ pub enum CompanyIdentifier {
     PhysioLogicDevicesInc = 0x0D2A,
     /// MIYAKAWA ELECTRIC WORKS LTD. (0x0D29)
     MiyakawaElectricWorksLtd = 0x0D29,
-    /// FUJITSU COMPONENT LIMITED (0x0D28)
-    FujitsuComponentLimited = 0x0D28,
+    /// Meiko Electronic Components Co., Ltd. (0x0D28)
+    MeikoElectronicComponentsCoLtd = 0x0D28,
     /// velocitux (0x0D27)
     Velocitux = 0x0D27,
     /// Burkert Werke GmbH & Co. KG (0x0D26)
@@ -2755,8 +2753,6 @@ pub enum CompanyIdentifier {
     SolumCoLtd = 0x0B6D,
     /// Sensitech, Inc. (0x0B6C)
     SensitechInc = 0x0B6C,
-    /// Samsara Networks, Inc (0x0B6B)
-    SamsaraNetworksInc = 0x0B6B,
     /// Dymo (0x0B6A)
     Dymo = 0x0B6A,
     /// Addaday (0x0B69)
